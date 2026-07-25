@@ -1,0 +1,16 @@
+@font-face {
+  font-family: "Nunito";
+  font-weight: 800;
+  src: url(Nunito.ttf);
+}
+
+
+
+@font-face {
+    font-family: League Gothic;
+    src: url(LeagueGothic.ttf);
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+  }

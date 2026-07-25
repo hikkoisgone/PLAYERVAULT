@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>PlayerVault</title>
+  <link rel="canonical" href="https://coolubg2.github.io/games" />
+  <link rel="stylesheet" type="text/css" href="../games.css">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4293684626558852" crossorigin="anonymous"></script>
+  <script>
+    window.addEventListener('error', function(e) {
+      if (e && e.message && (e.message.indexOf('adsbygoogle') !== -1 || e.message.indexOf('No slot size') !== -1 || e.message.indexOf('TagError') !== -1)) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        return true;
+      }
+    }, true);
+    window.addEventListener('unhandledrejection', function(e) {
+      if (e && e.reason && e.reason.message && (e.reason.message.indexOf('adsbygoogle') !== -1 || e.reason.message.indexOf('No slot size') !== -1 || e.reason.message.indexOf('TagError') !== -1)) {
+        e.preventDefault();
+      }
+    });
+
+    function safePushAd(scriptElem) {
+      try {
+        var ins = scriptElem ? scriptElem.previousElementSibling : null;
+        if (!ins || !ins.classList || !ins.classList.contains('adsbygoogle')) {
+          ins = document.querySelector('ins.adsbygoogle:not([data-adsbygoogle-status])');
+        }
+        if (!ins) return;
+
+        function checkAndPush() {
+          if (!ins || ins.getAttribute('data-adsbygoogle-status')) return true;
+          var parent = ins.parentElement;
+          var w = ins.offsetWidth || (parent ? parent.offsetWidth : 0);
+          if (w > 0) {
+            ins.setAttribute('data-adsbygoogle-status', 'pending');
+            try {
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+            } catch (err) {}
+            return true;
+          }
+          return false;
+        }
+
+        if (!checkAndPush()) {
+          window.addEventListener('load', checkAndPush, { once: true });
+          setTimeout(checkAndPush, 500);
+          setTimeout(checkAndPush, 1500);
+        }
+      } catch(e) {}
+    }
+  </script>
+
+  <style>
+    .important {
+      background-color: transparent !important;
+    }
+  </style>
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+  <script src="../pages.js"></script>
+  <script src="../main.js" defer></script>
+  <script src="../tracking.js" defer></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const query = window.location.search;
+      let queryParam = query.substring(1);
+      if (!queryParam) {
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        const lastPart = pathParts[pathParts.length - 1];
+        if (lastPart && lastPart !== 'games' && lastPart !== 'index.html') {
+          queryParam = decodeURIComponent(lastPart.replace(/\.html$/, ''));
+        }
+      }
+      if (queryParam) {
+        queryParam = queryParam.split('&')[0].split('#')[0].replace(/\/$/, '').replace(/=$/, '');
+      }
+      console.log("Query Param:", queryParam);
+
+      if (!queryParam) {
+        console.error("No query parameter found.");
+        return;
+      }
+
+      if (typeof pagesData === "undefined") {
+        console.error("pagesData is not defined.");
+        return;
+      }
+
+      const pageEntry = pagesData.find(page => page.name === queryParam || page.name.toLowerCase() === queryParam.toLowerCase());
+
+      if (pageEntry) {
+        const gameContainer = document.getElementById("game-container");
+
+        let description = pageEntry.description;
+        console.log("Description:", description);
+
+        if (!description) {
+          console.log("No description found!");
+          description = "No description available.";
+        }
+
+        if (pageEntry.fileType === "flash" || pageEntry.fileType === "swf") {
+          console.log("Attempting to add Flash game...");
+          const flashEmbed = document.createElement("embed");
+          flashEmbed.id = "game-iframe";
+          const fileName = pageEntry["file_name"] || queryParam;
+          flashEmbed.src = fileName.startsWith('http') ? fileName : `https://coolubg2.github.io/coolubg-list/${fileName.endsWith('.swf') ? fileName : fileName + '.swf'}`;
+          flashEmbed.width = "800";
+          flashEmbed.height = "600";
+          flashEmbed.type = "application/x-shockwave-flash";
+          gameContainer.appendChild(flashEmbed);
+          console.log("Flash game added successfully.");
+        } else {
+          console.log("Attempting to add HTML game...");
+          const gameIframe = document.createElement("iframe");
+          gameIframe.id = "game-iframe";
+          const fileName = pageEntry["file_name"] || pageEntry.name;
+          let gameSrc = fileName.startsWith('http') ? fileName : `https://coolubg2.github.io/coolubg-list/${fileName}`;
+          if (!gameSrc.endsWith('/') && !gameSrc.endsWith('.html') && !gameSrc.endsWith('.swf')) {
+            gameSrc += '/';
+          }
+          gameIframe.src = gameSrc;
+          gameIframe.width = "800";
+          gameIframe.height = "600";
+          gameIframe.frameBorder = "0";
+          gameIframe.allowFullscreen = true;
+          gameIframe.setAttribute("allow", "fullscreen; autoplay");
+          gameContainer.appendChild(gameIframe);
+          console.log("HTML game added successfully.");
+        }
+      } else {
+        console.error("Game entry not found:", queryParam);
+        const gameContainer = document.getElementById("game-container");
+        if (gameContainer) {
+          gameContainer.innerHTML = "<p style='color: white; text-align: center; margin-top: 50px;'>Game not found.</p>";
+        }
+      }
+    });
+  </script>
+</head>
+<body>
+  <div id="navbar-container"></div>
+  <div class="navbar-spacer"></div>
+
+  <!-- Horizontal Ad -->
+  <div class="important" style="width:100%;text-align:center;margin:16px 0;max-width: 900px;min-width: 250px;max-height: 120px;margin-left:auto;margin-right:auto;">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-4293684626558852"
+         data-ad-slot="9588548509"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+      safePushAd(document.currentScript);
+    </script>
+  </div>
+
+  <!-- Left Ad Container -->
+  <div class="important" style="position: absolute; left: 1%; top: 175px; width: 10%; min-width: 140px; max-width: 140px; max-height: 564px; background-color: rgba(0,0,0,0);">
+    <ins class="adsbygoogle"
+         style="display: inline-block; width: 140px; height: 564px"
+         data-ad-client="ca-pub-4293684626558852"
+         data-ad-slot="6738911587"></ins>
+    <script>
+      safePushAd(document.currentScript);
+    </script>
+  </div>
+
+  <!-- Right Ad Container -->
+  <div class="important" style="position: absolute; right: 1%; top: 175px; width: 10%; min-width: 140px; max-width: 140px; max-height: 564px; background-color: rgba(0,0,0,0);">
+    <ins class="adsbygoogle"
+         style="display: inline-block; width: 140px; height: 564px"
+         data-ad-client="ca-pub-4293684626558852"
+         data-ad-slot="6738911587"></ins>
+    <script>
+      safePushAd(document.currentScript);
+    </script>
+  </div>
+
+  <!-- Lower Left Ad Container -->
+  <div class="important" style="position: absolute; left: 1%; top: calc(175px + 570px); width: 10%; min-width: 140px; max-width: 140px; max-height: 564px; background-color: rgba(0,0,0,0);">
+    <ins class="adsbygoogle"
+         style="display: inline-block; width: 140px; height: 564px"
+         data-ad-client="ca-pub-4293684626558852"
+         data-ad-slot="6738911587"></ins>
+    <script>
+      safePushAd(document.currentScript);
+    </script>
+  </div>
+
+  <!-- Lower Right Ad Container -->
+  <div class="important" style="position: absolute; right: 1%; top: calc(175px + 570px); width: 10%; min-width: 140px; max-width: 140px; max-height: 564px; background-color: rgba(0,0,0,0);">
+    <ins class="adsbygoogle"
+         style="display: inline-block; width: 140px; height: 564px"
+         data-ad-client="ca-pub-4293684626558852"
+         data-ad-slot="6738911587"></ins>
+    <script>
+      safePushAd(document.currentScript);
+    </script>
+  </div>
+  
+    <div id="poll-banner">
+    <button id="poll-button" style="width: fit-content; background-color: black; border: 2px solid var(--background-color-text) !important; color: var(--background-color-text) !important;" data-poll-id="0006" data-poll-link="https://docs.google.com/forms/d/e/1FAIpQLScVLUugaQoAi4INykDyjmX_Sue_GDLlIQzAZNfJGl_y7JvZfA/viewform?usp=dialog">Please do the poll about fruit and recycling!</button>
+  </div>
+  
+  <!-- Game container where the iframe or SWF will be inserted -->
+  <div id="game-container">
+    <div id="titlebar-container"></div>
+  </div>
+
+
+  <!-- Description container for showing game description -->
+  <div id="description-container" class="description-container"></div>
+
+  <!-- External scripts -->
+  <script src="../pages.js"></script>
+  <script src="../js/games-info.js"></script>
+  <script src="../js/related-games.js"></script>
+  <script src="../js/playtime.js"></script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const button = document.getElementById("poll-button");
+    const pollKey = "Weekly Poll";
+
+    if (!button) return;
+
+    function getStoredPolls() {
+      return (localStorage.getItem(pollKey) || "").split("\n").filter(Boolean);
+    }
+
+    function hasVoted(pollId) {
+      return getStoredPolls().includes(pollId);
+    }
+
+    function storePoll(pollId) {
+      const polls = getStoredPolls();
+      if (!polls.includes(pollId)) {
+        polls.push(pollId);
+        localStorage.setItem(pollKey, polls.join("\n"));
+      }
+    }
+
+    const pollId = button.getAttribute("data-poll-id");
+    const pollLink = button.getAttribute("data-poll-link");
+
+    if (hasVoted(pollId)) {
+      button.style.display = "none";
+    }
+
+    button.addEventListener("click", () => {
+      storePoll(pollId);
+      button.style.display = "none";
+      window.open(pollLink, "_blank");
+    });
+  });
+</script>
+</body>
+</html>
